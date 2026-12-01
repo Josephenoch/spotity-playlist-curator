@@ -1,0 +1,21 @@
+{
+  "tasks": {
+    "check": "deno check supabase/functions/*/index.ts scripts/*.ts tests/**/*.ts",
+    "lint": "deno lint supabase/functions tests scripts",
+    "fmt": "deno fmt supabase/functions tests scripts",
+    "fmt:check": "deno fmt --check supabase/functions tests scripts",
+    "test:unit": "deno test --allow-env --allow-net=127.0.0.1,localhost --allow-read tests/unit",
+    "test:integration": "deno test --allow-env --allow-net --allow-read --allow-run=supabase tests/integration",
+    "test": "deno task test:unit && deno task test:integration",
+    "gen-secrets": "deno run scripts/generate-secrets.ts",
+    "verify": "deno run --allow-env --allow-net --allow-read scripts/verify-deployment.ts"
+  },
+  "fmt": {
+    "lineWidth": 120
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any", "no-import-prefix"]
+    }
+  }
+}

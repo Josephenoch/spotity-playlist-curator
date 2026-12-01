@@ -1,0 +1,18 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+supabase/.env*
+supabase/functions/.env*
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+
+# Deno / editors / OS
+.deno/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+coverage/
